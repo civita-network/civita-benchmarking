@@ -1,0 +1,578 @@
+{
+  "metadata": {
+    "benchmark_id": "BCK0001-1",
+    "benchmark_version": "1.0.0",
+    "benchmark_family": "unconfined_compression",
+    "benchmark_name": "Unconfined Compression - Rigid Platens - Tied Interfaces",
+    "benchmark_family_id": "BCK0001"
+  },
+  "conventions": {
+    "coordinate_system": {
+      "type": "right_handed_cartesian",
+      "definition": "The global Cartesian coordinate system is established by the specimen geometry as defined in the CIVITA Global Geometry Library. All additional bodies, interactions, boundary conditions, loading directions, and spatial locations are expressed in this coordinate system."
+    },
+    "sign_conventions": {
+      "normal_stress": "positive_in_tension",
+      "normal_strain": "positive_in_extension",
+      "volumetric_strain": "positive_in_dilatation",
+      "displacement": "global_cartesian",
+      "velocity": "global_cartesian",
+      "force": "global_cartesian",
+      "reaction": "global_cartesian"
+    },
+    "geometry_library": {
+      "name": "CIVITA Global Geometry Library",
+      "url": "https://github.com/civita-network/civita-schema/blob/main/civita_geometry_library.json"
+    },
+    "reference_figure": "https://github.com/civita-network/civita-documentation/blob/main/figs/geometries/prism.png",
+    "units": {
+      "length": "mm",
+      "time": "s",
+      "force": "N",
+      "stress": "MPa",
+      "energy": "N mm",
+      "mass": "t",
+      "density": "t/mm^3"
+    }
+  },
+  "benchmark_description": {
+    "specimen": {
+      "body_id": "specimen",
+      "geometry": {
+        "geometry_type_id": "GLOB-GEO0001",
+        "geometry_type_version": "1.0.0",
+        "parameters": {
+          "length": 200,
+          "thickness": 100,
+          "depth": 100
+        }
+      },
+      "mass_density": {
+        "value": 2.4e-09,
+        "unit": "t/mm^3"
+      }
+    },
+    "additional_bodies": [
+      {
+        "body_id": "loading_platen",
+        "geometry": {
+          "type": "rectangular_prism",
+          "dimensions": {
+            "length_x": 20,
+            "length_y": 110,
+            "length_z": 110
+          },
+          "center": [
+            210,
+            50,
+            50
+          ]
+        },
+        "mechanical_behavior": "rigid",
+        "mass_density": {
+          "value": 7.85e-09,
+          "unit": "t/mm^3"
+        }
+      },
+      {
+        "body_id": "fixed_platen",
+        "geometry": {
+          "type": "rectangular_prism",
+          "dimensions": {
+            "length_x": 20,
+            "length_y": 110,
+            "length_z": 110
+          },
+          "center": [
+            -10,
+            50,
+            50
+          ]
+        },
+        "mechanical_behavior": "rigid",
+        "mass_density": {
+          "value": 7.85e-09,
+          "unit": "t/mm^3"
+        }
+      }
+    ],
+    "initial_conditions": {
+      "initial_displacement": "zero",
+      "initial_velocity": "zero",
+      "initial_boundary_reactions": "zero"
+    },
+    "body_forces": {
+      "gravity": false,
+      "other_body_forces": false
+    },
+    "kinematic_assumptions": {
+      "theory": "first_order",
+      "geometric_nonlinearity": false,
+      "strain_measure": "infinitesimal",
+      "rotation_assumption": "small_rotations",
+      "reference_configuration": "undeformed"
+    },
+    "interactions": [
+      {
+        "interaction_id": "INT0001",
+        "type": "tied",
+        "body_1": "specimen",
+        "surface_1": {
+          "plane": "x",
+          "coordinate": 0
+        },
+        "body_2": "fixed_platen",
+        "surface_2": {
+          "plane": "x",
+          "coordinate": 0
+        },
+        "constraints": {
+          "type": "displacement_compatibility",
+          "components": [
+            "ux",
+            "uy",
+            "uz"
+          ],
+          "enforcement": "entire_interface",
+          "normal_separation": false,
+          "tangential_slip": false
+        }
+      },
+      {
+        "interaction_id": "INT0002",
+        "type": "tied",
+        "body_1": "specimen",
+        "surface_1": {
+          "plane": "x",
+          "coordinate": 200
+        },
+        "body_2": "loading_platen",
+        "surface_2": {
+          "plane": "x",
+          "coordinate": 200
+        },
+        "constraints": {
+          "type": "displacement_compatibility",
+          "components": [
+            "ux",
+            "uy",
+            "uz"
+          ],
+          "enforcement": "entire_interface",
+          "normal_separation": false,
+          "tangential_slip": false
+        }
+      }
+    ],
+    "boundary_conditions": {
+      "essential": [
+        {
+          "bc_id": "BC0001",
+          "body_id": "fixed_platen",
+          "location": "geometric_center",
+          "degrees_of_freedom": {
+            "ux": 0,
+            "uy": 0,
+            "uz": 0,
+            "rx": 0,
+            "ry": 0,
+            "rz": 0
+          }
+        },
+        {
+          "bc_id": "BC0002",
+          "body_id": "loading_platen",
+          "location": "geometric_center",
+          "degrees_of_freedom": {
+            "ux": {
+              "prescribed_quantity": "velocity",
+              "loading_protocol_id": "LDG0001"
+            },
+            "uy": 0,
+            "uz": 0,
+            "rx": 0,
+            "ry": 0,
+            "rz": 0
+          }
+        },
+        {
+         "bc_id": "BC0003",
+         "body_id": "specimen",
+         "location": {
+           "surface": {
+           "plane": "x",
+           "coordinate": 0
+           }
+         },
+         "degrees_of_freedom": {
+           "rx": 0,
+           "ry": 0,
+           "rz": 0
+         },
+         "applicability": "formulations_with_rotational_degrees_of_freedom"
+        },
+{
+  "bc_id": "BC0004",
+  "body_id": "specimen",
+  "location": {
+    "surface": {
+      "plane": "x",
+      "coordinate": 200
+    }
+  },
+  "degrees_of_freedom": {
+    "rx": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "applicability": "formulations_with_rotational_degrees_of_freedom"
+}
+      ],
+      "natural": []
+    },
+    "loading_protocols": [
+      {
+        "loading_protocol_id": "LDG0001",
+        "type": "prescribed_velocity",
+        "body_id": "loading_platen",
+        "degree_of_freedom": "ux",
+        "history": {
+          "type": "piecewise_linear",
+          "time_unit": "s",
+          "value_unit": "mm/s",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.002,
+              -5.0
+            ],
+            [
+              0.401,
+              -5.0
+            ]
+          ],
+          "interpolation": "linear"
+        }
+      }
+    ]
+  },
+  "required_simulation_results": {
+    "output_format": "time_history",
+    "outputs": [
+      {
+        "output_id": "OUT0001",
+        "category": "kinematic_response",
+        "quantity": "loading_platen_displacement",
+        "symbol": "u_L",
+        "body_id": "loading_platen",
+        "location": "geometric_center",
+        "component": "ux",
+        "unit": "mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0002",
+        "category": "kinematic_response",
+        "quantity": "loading_platen_velocity",
+        "symbol": "v_L",
+        "body_id": "loading_platen",
+        "location": "geometric_center",
+        "component": "vx",
+        "unit": "mm/s",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0003",
+        "category": "force_response",
+        "quantity": "fixed_platen_reaction",
+        "symbol": "R_F",
+        "body_id": "fixed_platen",
+        "location": "geometric_center",
+        "component": "fx",
+        "unit": "N",
+        "requirement": "mandatory",
+        "definition": "Force exerted by the fixed support constraint on the fixed platen, expressed in the global x direction."
+      },
+      {
+        "output_id": "OUT0004",
+        "category": "force_response",
+        "quantity": "loading_platen_reaction",
+        "symbol": "R_L",
+        "body_id": "loading_platen",
+        "location": "geometric_center",
+        "component": "fx",
+        "unit": "N",
+        "requirement": "mandatory",
+        "definition": "Force exerted by the prescribed-motion constraint on the loading platen, expressed in the global x direction."
+      },
+      {
+        "output_id": "OUT0005",
+        "category": "energy_response",
+        "quantity": "kinetic_energy",
+        "symbol": "W_{kin}",
+        "scope": "entire_system",
+        "definition": "Total kinetic energy of the specimen and both rigid platens, including translational and rotational contributions. Report zero for quasi-static formulations that neglect inertia.",
+        "unit": "N mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0006",
+        "category": "energy_response",
+        "quantity": "internal_energy",
+        "symbol": "W_{int}",
+        "scope": "specimen",
+        "definition": "Cumulative mechanical stress work associated with specimen deformation, including recoverable and dissipated contributions. For discrete formulations, use the equivalent accumulated work of internal interactions through their work-conjugate kinematic quantities.",
+        "formula": "integral_0^t integral_V0 sigma : strain_rate dV dt",
+        "unit": "N mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0007",
+        "category": "energy_response",
+        "quantity": "external_work",
+        "symbol": "W_{ext}",
+        "scope": "entire_system",
+        "definition": "Cumulative mechanical work performed by the prescribed-motion constraint on the loading platen, calculated from the signed axial constraint reaction and signed axial velocity.",
+        "formula": "integral_0^t R_loading(tau) * v_loading(tau) dtau",
+        "reaction_output_id": "OUT0004",
+        "velocity_output_id": "OUT0002",
+        "unit": "N mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0008",
+        "category": "energy_response",
+        "quantity": "energy_balance_residual",
+        "symbol": "\\Delta W",
+        "scope": "entire_system",
+        "definition": "External work minus cumulative specimen internal energy and the change in total kinetic energy. For quasi-static analyses that neglect inertia, the kinetic-energy change is taken as zero.",
+        "formula": "W_ext(t) - W_int(t) - (W_kin(t) - W_kin(0))",
+        "external_work_output_id": "OUT0007",
+        "internal_energy_output_id": "OUT0006",
+        "kinetic_energy_output_id": "OUT0005",
+        "unit": "N mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0009",
+        "category": "energy_response",
+        "quantity": "dissipated_energy",
+        "symbol": "W_{dis}",
+        "scope": "specimen",
+        "definition": "Irreversible mechanical energy dissipated within the specimen, reported separately when available and already included in internal energy.",
+        "unit": "N mm",
+        "requirement": "optional"
+      },
+      {
+        "output_id": "OUT0010",
+        "category": "macroscopic_response",
+        "quantity": "average_axial_stress",
+        "symbol": "\\sigma_x",
+        "unit": "MPa",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(R_loading - R_fixed) / (2 * A)",
+          "reaction_fixed": "OUT0003",
+          "reaction_loading": "OUT0004",
+          "cross_sectional_area": {
+            "value": 10000,
+            "unit": "mm^2"
+          },
+          "sign_convention": "positive_in_tension"
+        }
+      },
+      {
+        "output_id": "OUT0011",
+        "category": "macroscopic_response",
+        "quantity": "average_axial_strain",
+        "symbol": "\\varepsilon_x",
+        "unit": "dimensionless",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(u_loading - u_fixed) / L",
+          "displacement_loading": "OUT0001",
+          "displacement_fixed": 0,
+          "specimen_length": {
+            "value": 200,
+            "unit": "mm"
+          },
+          "sign_convention": "positive_in_extension"
+        }
+      },
+      {
+        "output_id": "OUT0012",
+        "category": "macroscopic_response",
+        "quantity": "volume_based_strain",
+        "symbol": "\\varepsilon_V",
+        "unit": "dimensionless",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(V - V0) / (3 * V0)",
+          "body_id": "specimen",
+          "current_volume": "volume_enclosed_by_external_envelope_of_deformed_specimen",
+          "initial_volume": {
+            "value": 2000000,
+            "unit": "mm^3"
+          },
+          "sign_convention": "positive_in_dilatation",
+          "definition": "One-third of the relative change in the volume enclosed by the external envelope of the deformed specimen, including internal cracks and voids and excluding the platens."
+        }
+      },
+      {
+        "output_id": "OUT0013",
+        "category": "kinematic_response",
+        "quantity": "average_displacement_y_negative_face",
+        "symbol": "\\overline{u}_y^-",
+        "body_id": "specimen",
+        "measurement_region": {
+          "plane": "y",
+          "coordinate": 0,
+          "bounds": {
+            "x": [95, 105],
+            "z": [45, 55]
+          }
+        },
+        "reference_configuration": "undeformed",
+        "component": "uy",
+        "averaging": "reference_area_weighted_average",
+        "averaging_definition": "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.",
+        "unit": "mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0014",
+        "category": "kinematic_response",
+        "quantity": "average_displacement_y_positive_face",
+        "symbol": "\\overline{u}_y^+",
+        "body_id": "specimen",
+        "measurement_region": {
+          "plane": "y",
+          "coordinate": 100,
+          "bounds": {
+            "x": [95, 105],
+            "z": [45, 55]
+          }
+        },
+        "reference_configuration": "undeformed",
+        "component": "uy",
+        "averaging": "reference_area_weighted_average",
+        "averaging_definition": "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.",
+        "unit": "mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0015",
+        "category": "kinematic_response",
+        "quantity": "average_displacement_z_negative_face",
+        "symbol": "\\overline{u}_z^-",
+        "body_id": "specimen",
+        "measurement_region": {
+          "plane": "z",
+          "coordinate": 0,
+          "bounds": {
+            "x": [95, 105],
+            "y": [45, 55]
+          }
+        },
+        "reference_configuration": "undeformed",
+        "component": "uz",
+        "averaging": "reference_area_weighted_average",
+        "averaging_definition": "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.",
+        "unit": "mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0016",
+        "category": "kinematic_response",
+        "quantity": "average_displacement_z_positive_face",
+        "symbol": "\\overline{u}_z^+",
+        "body_id": "specimen",
+        "measurement_region": {
+          "plane": "z",
+          "coordinate": 100,
+          "bounds": {
+            "x": [95, 105],
+            "y": [45, 55]
+          }
+        },
+        "reference_configuration": "undeformed",
+        "component": "uz",
+        "averaging": "reference_area_weighted_average",
+        "averaging_definition": "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.",
+        "unit": "mm",
+        "requirement": "mandatory"
+      },
+      {
+        "output_id": "OUT0017",
+        "category": "macroscopic_response",
+        "quantity": "average_lateral_strain_y",
+        "symbol": "\\varepsilon_y",
+        "component": "y",
+        "unit": "dimensionless",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(u_y_plus - u_y_minus) / B",
+          "displacement_positive_face": "OUT0014",
+          "displacement_negative_face": "OUT0013",
+          "initial_transverse_dimension": {
+            "value": 100,
+            "unit": "mm"
+          },
+          "sign_convention": "positive_in_extension"
+        }
+      },
+      {
+        "output_id": "OUT0018",
+        "category": "macroscopic_response",
+        "quantity": "average_lateral_strain_z",
+        "symbol": "\\varepsilon_z",
+        "component": "z",
+        "unit": "dimensionless",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(u_z_plus - u_z_minus) / D",
+          "displacement_positive_face": "OUT0016",
+          "displacement_negative_face": "OUT0015",
+          "initial_transverse_dimension": {
+            "value": 100,
+            "unit": "mm"
+          },
+          "sign_convention": "positive_in_extension"
+        }
+      },
+      {
+        "output_id": "OUT0019",
+        "category": "macroscopic_response",
+        "quantity": "mean_normal_strain",
+        "symbol": "\\varepsilon_m",
+        "unit": "dimensionless",
+        "requirement": "mandatory",
+        "calculation": {
+          "type": "derived",
+          "formula": "(epsilon_x + epsilon_y + epsilon_z) / 3",
+          "axial_strain_output_id": "OUT0011",
+          "lateral_strain_y_output_id": "OUT0017",
+          "lateral_strain_z_output_id": "OUT0018",
+          "sign_convention": "positive_in_extension"
+        }
+      }
+    ],
+    "output_sampling": {
+      "independent_variable": "time",
+      "time_unit": "s",
+      "start": 0,
+      "end": 0.401,
+      "number_of_output_points": 1000,
+      "distribution": "uniform",
+      "include_endpoints": true
+    }
+  }
+}
