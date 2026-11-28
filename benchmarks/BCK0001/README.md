@@ -12,4 +12,8 @@ Keep implementations and comparisons for this case in this benchmark family dire
 
 The original benchmark contributors developed this specification. CIVITA maintains it in the benchmark catalog with the original scientific content. Cite CIVITA, benchmark `BCK0001-1`, version `1.0.0`, and the repository revision used.
 
-The geometry-library and reference-figure URLs are historical references whose targets have moved. Reuse terms for the specification are pending confirmation.
+The geometry-library and reference-figure URLs are historical references whose targets have moved.
+
+## License
+
+The rights holder authorized public release of the benchmark specification and its accompanying scientific documentation under [Creative Commons Attribution 4.0 International (CC BY 4.0)](../../LICENSE). The original scientific attribution applies. No additional third-party restrictions were identified.
