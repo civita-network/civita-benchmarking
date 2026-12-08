@@ -22,9 +22,9 @@
     },
     "geometry_library": {
       "name": "CIVITA Global Geometry Library",
-      "url": "https://github.com/civita-network/civita-schema/blob/main/civita_geometry_library.json"
+      "url": "https://github.com/civita-network/civita-schema/blob/9849c8b8019ec69039544accc6714a0d173eeb7a/geometry_library.json"
     },
-    "reference_figure": "https://github.com/civita-network/civita-documentation/blob/main/figs/geometries/prism.png",
+    "reference_figure": "https://github.com/civita-network/civita-schema/blob/9849c8b8019ec69039544accc6714a0d173eeb7a/figures/geometries/generated/prism.svg",
     "units": {
       "length": "mm",
       "time": "s",
